@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f9">
+<meta name="description" content="TraiOo Finance — a private, local-first personal finance tracker.">
+<title>TraiOo Finance</title>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="TraiOo Finance home"><span class="mark">T<span></span></span><span>TraiOo <small>Finance</small></span></a>
+    <nav id="nav" aria-label="Main navigation">
+      <button data-view="overview" class="nav-link active"><span class="navsymbol">◫</span> Overview</button>
+      <button data-view="transactions" class="nav-link"><span class="navsymbol">↔</span> Transactions</button>
+      <button data-view="budgets" class="nav-link"><span class="navsymbol">◉</span> Budgets</button>
+      <button data-view="settings" class="nav-link"><span class="navsymbol">⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-indicator"><i></i> Local workspace</div><small>Stored in this browser</small><small>TraiOo Finance · v1.0</small></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><div class="eyebrow" id="today"></div><h1 id="page-title">Overview</h1></div>
+      <div class="header-actions"><button id="theme-button" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button><button id="new-transaction" class="primary"><span>＋</span> Add transaction</button></div>
+    </header>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="content"></div>
+  </main>
+</div>
+<dialog id="transaction-dialog">
+  <form id="transaction-form">
+    <div class="dialog-head"><h2 id="transaction-heading">Add transaction</h2><button type="button" class="close icon-btn" aria-label="Close">×</button></div>
+    <div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>Expense</span></label><label><input type="radio" name="type" value="income"><span>Income</span></label></div>
+    <label class="field">Amount <span id="currency-label"></span><input name="amount" type="text" inputmode="decimal" placeholder="0.00" required></label>
+    <label class="field">Description<input name="description" maxlength="120" placeholder="e.g. Coffee or salary" required></label>
+    <label class="field">Category<select name="category" required></select></label>
+    <label class="field">Date<input name="date" type="date" required></label>
+    <p class="form-error" role="alert"></p><button class="primary block" type="submit">Save transaction</button>
+  </form>
+</dialog>
+<dialog id="budget-dialog">
+  <form id="budget-form">
+    <div class="dialog-head"><h2>Set monthly budget</h2><button type="button" class="close icon-btn" aria-label="Close">×</button></div>
+    <label class="field">Category<select name="category" required></select></label>
+    <label class="field">Limit <span id="budget-currency"></span><input name="amount" type="text" inputmode="decimal" placeholder="0.00" required></label>
+    <p class="form-error" role="alert"></p><button type="submit" class="primary block">Save budget</button>
+  </form>
+</dialog>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "traioo-finance-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first personal finance tracker with a modern, glass-inspired interface.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
